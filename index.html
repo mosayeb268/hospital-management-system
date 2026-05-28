@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>مدیریت بیمارستان | نمودارهای UML با Rational Rose</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ========== تعریف فونت‌های محلی (پوشه fonts) ========== */
+        /* Vazirmatn تمام وزن‌های موجود */
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-Thin.woff2') format('woff2');
+            font-weight: 100;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-ExtraLight.woff2') format('woff2');
+            font-weight: 200;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+            font-weight: 800;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('fonts/Vazirmatn-Black.woff2') format('woff2');
+            font-weight: 900;
+            font-style: normal;
+            font-display: swap;
+        }
+        /* FiraCode (برای بخش کدها و step-box) */
+        @font-face {
+            font-family: 'FiraCode';
+            src: url('fonts/FiraCode-Light.woff2') format('woff2');
+            font-weight: 300;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'FiraCode';
+            src: url('fonts/FiraCode-Regular.woff2') format('woff2');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'FiraCode';
+            src: url('fonts/FiraCode-Medium.woff2') format('woff2');
+            font-weight: 500;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'FiraCode';
+            src: url('fonts/FiraCode-SemiBold.woff2') format('woff2');
+            font-weight: 600;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'FiraCode';
+            src: url('fonts/FiraCode-Bold.woff2') format('woff2');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+        /* در صورت نیاز از فرمت woff نیز استفاده شود (پشتیبانی) */
+        @font-face {
+            font-family: 'FiraCode';
+            src: url('fonts/FiraCode-Regular.woff') format('woff');
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(145deg, #eef2f9 0%, #e0e7f0 100%);
+            color: #1a2c3e;
+            line-height: 1.6;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.75);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+            overflow: hidden;
+            padding: 1.5rem 2rem;
+            transition: all 0.2s;
+        }
+
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .container { padding: 1rem; }
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px dashed #2c7da0;
+            padding-bottom: 1.2rem;
+        }
+        .hero h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #0b5e7e, #1f7ea3);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .hero .badge {
+            background: #1f7ea3;
+            color: white;
+            border-radius: 60px;
+            padding: 0.2rem 1rem;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        .prof-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background: #ffffffcc;
+            backdrop-filter: blur(4px);
+            padding: 0.8rem 1.5rem;
+            border-radius: 40px;
+            margin: 1rem 0 1.5rem 0;
+            font-weight: 500;
+            gap: 0.8rem;
+        }
+        .quick-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+        .quick-nav a {
+            background: white;
+            padding: 0.5rem 1.2rem;
+            border-radius: 60px;
+            text-decoration: none;
+            font-weight: 600;
+            color: #1f7ea3;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #cbdbe2;
+            font-size: 0.85rem;
+        }
+        .quick-nav a i { margin-left: 6px; }
+        .quick-nav a:hover {
+            background: #1f7ea3;
+            color: white;
+            border-color: #1f7ea3;
+            transform: translateY(-2px);
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 1.8rem;
+            box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2.5rem;
+            overflow: hidden;
+            transition: 0.2s;
+            border: 1px solid #eef2fc;
+        }
+        .card-header {
+            background: #f8fafd;
+            padding: 1rem 1.8rem;
+            border-bottom: 3px solid #2c7da0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .card-header i {
+            font-size: 2rem;
+            color: #2c7da0;
+        }
+        .card-header h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin: 0;
+            color: #0c4e6e;
+        }
+        .card-header .sub {
+            font-size: 0.85rem;
+            background: #e5edf5;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+            color: #2c3e66;
+        }
+        .card-body {
+            padding: 1.8rem;
+        }
+        /* جعبه دستورات / گام‌های تکراری – استفاده از فونت FiraCode */
+        .step-box {
+            background: #f1f5f9;
+            border-right: 5px solid #2c7da0;
+            padding: 1rem 1.3rem;
+            margin: 1rem 0;
+            border-radius: 1rem;
+            font-family: 'FiraCode', 'Courier New', monospace;
+            font-size: 0.9rem;
+            direction: ltr;
+            text-align: left;
+            color: #1e2f3e;
+        }
+        .step-box-fa {
+            font-family: 'FiraCode', 'Vazirmatn', monospace;
+            direction: rtl;
+            text-align: right;
+        }
+        .grid-2col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin: 1.2rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 1rem;
+            overflow: hidden;
+            margin: 1rem 0;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+        th {
+            background: #e2edf7;
+            padding: 0.7rem;
+            font-weight: 700;
+            color: #144d6b;
+        }
+        td {
+            border-bottom: 1px solid #dce5ec;
+            padding: 0.6rem;
+        }
+        .img-container {
+            margin: 1.5rem 0 0.5rem;
+            text-align: center;
+            background: #fbfeff;
+            border-radius: 1.2rem;
+            padding: 1rem;
+            border: 1px solid #dce5f0;
+        }
+        .img-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 1rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s;
+            cursor: pointer;
+        }
+        .img-container img:hover {
+            transform: scale(1.01);
+        }
+        .caption {
+            font-size: 0.85rem;
+            color: #4a627a;
+            margin-top: 0.5rem;
+        }
+        .badge-blue {
+            background: #cfe4f0;
+            color: #115e83;
+            border-radius: 20px;
+            padding: 0.2rem 0.8rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #bdd3e6;
+            font-size: 0.85rem;
+            color: #2c6079;
+        }
+        @media (max-width: 640px) {
+            .card-header h2 { font-size: 1.2rem; }
+            .card-body { padding: 1rem; }
+        }
+        hr {
+            margin: 1rem 0;
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to left, #c0d4e8, transparent);
+        }
+        .lang-en {
+            font-size: 0.8rem;
+            color: #2c7da0;
+            font-weight: 500;
+        }
+        .icon-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin: 0.8rem 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="hero">
+        <h1><i class="fas fa-hospital-user"></i> سیستم مدیریت بیمارستان</h1>
+        <div class="badge">پیاده‌سازی با Rational Rose 8.5 · UML کامل</div>
+        <div class="prof-info">
+            <span><i class="fas fa-chalkboard-teacher"></i> استاد: سرکار خانم عاطفه خسروی</span>
+            <span><i class="fas fa-user-graduate"></i> دانشجویان: مسیب و امیرحسین سبحانی</span>
+            <span><i class="fas fa-calendar-alt"></i> بهار ۱۴۰۵</span>
+        </div>
+    </div>
+
+    <div class="quick-nav">
+        <a href="#useCase"><i class="fas fa-users"></i> Use Case</a>
+        <a href="#activity"><i class="fas fa-chalkboard"></i> Activity</a>
+        <a href="#sequence"><i class="fas fa-exchange-alt"></i> Sequence</a>
+        <a href="#class"><i class="fas fa-diagram-project"></i> Class</a>
+        <a href="#state"><i class="fas fa-chart-line"></i> State</a>
+        <a href="#project"><i class="fas fa-save"></i> ایجاد پروژه</a>
+    </div>
+
+    <!-- 1. ایجاد پروژه جدید -->
+    <div class="card" id="project">
+        <div class="card-header">
+            <i class="fas fa-folder-open"></i>
+            <h2>۱. ایجاد پروژهٔ جدید</h2>
+            <span class="sub">New Model · Hospital_System</span>
+        </div>
+        <div class="card-body">
+            <p><strong>هدف:</strong> ساختن فایل <code>.mdl</code> به عنوان ظرف تمام نمودارها در Rational Rose 8.5.</p>
+            <div class="step-box">
+                File → New → Save As… → نام: <strong>Hospital_Management.mdl</strong><br>
+                سپس در Browser روی مدل راست‌کلیک → Rename → <strong>Hospital_System (سیستم بیمارستان)</strong>
+            </div>
+            <div class="icon-list">
+                <span class="badge-blue"><i class="far fa-save"></i> ذخیره نهایی: Ctrl+S</span>
+                <span class="badge-blue"><i class="fas fa-file-image"></i> خروجی PNG/JPEG از هر دیاگرام</span>
+            </div>
+            <p>✅ فایل پروژه نهایی: <strong>Hospital_Management.mdl</strong> شامل کلیه نمودارهای Use Case، Activity، Sequence، Class و State.</p>
+        </div>
+    </div>
+
+    <!-- 2. نمودار Use Case -->
+    <div class="card" id="useCase">
+        <div class="card-header">
+            <i class="fas fa-street-view"></i>
+            <h2>۲. نمودار Use Case</h2>
+            <span class="sub">موارد کاربرد بیمارستان</span>
+        </div>
+        <div class="card-body">
+            <p><strong>بازیگران (Actors):</strong> بیمار، پزشک، کارمند پذیرش، مسئول داروخانه &nbsp; <strong>موارد کاربرد (Use Cases):</strong> ثبت نوبت، پذیرش، ویزیت، تجویز نسخه، تحویل دارو، ترخیص</p>
+            <div class="grid-2col">
+                <div>
+                    <h4><i class="fas fa-user-circle"></i> بازیگران (Actor)</h4>
+                    <ul>
+                        <li>Patient (بیمار)</li><li>Doctor (پزشک)</li><li>Receptionist (پذیرش)</li><li>Pharmacy (داروخانه)</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4><i class="fas fa-tasks"></i> موارد کاربرد</h4>
+                    <ul>
+                        <li>Register Appointment (ثبت نوبت)</li><li>Admit Patient (پذیرش)</li><li>Examine Patient (ویزیت)</li>
+                        <li>Prescribe Medication (تجویز دارو)</li><li>Dispense Medicine (تحویل دارو)</li><li>Discharge Patient (ترخیص)</li>
+                    </ul>
+                </div>
+            </div>
+            <p><strong>ارتباطات (Association):</strong> Patient→ثبت نوبت، Receptionist→پذیرش، Doctor→ویزیت/تجویز، Pharmacy→تحویل دارو، Doctor→ترخیص</p>
+            <div class="img-container">
+                <img src="images/Hospital_UseCase.png" alt="نمودار Use Case سیستم بیمارستان" onerror="this.onerror=null;this.src='images/Hospital_UseCase.jpg';">
+                <div class="caption"><i class="fas fa-image"></i> نمودار UseCase – خروجی از Rational Rose (Hospital_UseCase.png/jpg)</div>
+            </div>
+            <div class="step-box step-box-fa">
+                <i class="fas fa-mouse-pointer"></i> گام اجرا: در Use Case View راست‌کلیک → New → Use Case Diagram → نام Hospital_UseCase → کشیدن Actor و Use Case و Association.
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. نمودار Activity (فرآیند ویزیت) -->
+    <div class="card" id="activity">
+        <div class="card-header">
+            <i class="fas fa-project-diagram"></i>
+            <h2>۳. نمودار Activity</h2>
+            <span class="sub">فرآیند ویزیت بیمار</span>
+        </div>
+        <div class="card-body">
+            <p><strong>جریان گام‌به‌گام معاینه:</strong> ورود به اتاق معاینه → پزشک معاینه می‌کند → تصمیم (نیاز به نسخه؟) → نوشتن نسخه (در صورت نیاز) → پایان ویزیت.</p>
+            <table>
+                <tr><th>عنصر</th><th>نام دو زبانه</th><th>گذار</th></tr>
+                <tr><td>فعالیت اولیه</td><td>Enter Exam Room</td><td>→ معاینه</td></tr>
+                <tr><td>تصمیم (Decision)</td><td>Need Prescription?</td><td>[yes] نوشتن نسخه / [no] پایان</td></tr>
+                <tr><td>نوشتن نسخه</td><td>Write Prescription</td><td>→ پایان ویزیت</td></tr>
+                <tr><td>پایان</td><td>End Visit</td><td>→ Final State</td></tr>
+            </table>
+            <div class="img-container">
+                <img src="images/Hospital_Activity.png" alt="نمودار Activity فرآیند ویزیت" onerror="this.src='images/Hospital_Activity.jpg';">
+                <div class="caption">نمودار Activity – نام فایل: Hospital_Activity.png (گرفته شده از Rational Rose)</div>
+            </div>
+            <div class="step-box">📌 ابزار Transition و Decision: برای نوشتن شرط روی فلش Guard Condition: [yes] یا [no]</div>
+        </div>
+    </div>
+
+    <!-- 4. نمودار Sequence (ثبت نوبت آنلاین) -->
+    <div class="card" id="sequence">
+        <div class="card-header">
+            <i class="fas fa-random"></i>
+            <h2>۴. نمودار Sequence</h2>
+            <span class="sub">ثبت نوبت آنلاین</span>
+        </div>
+        <div class="card-body">
+            <p><strong>اشیاء (Lifelines):</strong> :Patient (بیمار) , AppointmentSystem (سیستم نوبت‌دهی) , Database (پایگاه داده)</p>
+            <table>
+                <thead><tr><th>#</th><th>فرستنده</th><th>گیرنده</th><th>پیام (نام دو زبانه)</th></tr></thead>
+                <tbody>
+                    <tr><td>۱</td><td>:Patient</td><td>AppointmentSystem</td><td>requestAppointment(patientID, date) (درخواست نوبت)</td></tr>
+                    <tr><td>۲</td><td>AppointmentSystem</td><td>Database</td><td>checkAvailability(date) (بررسی موجودیت)</td></tr>
+                    <tr><td>۳</td><td>Database</td><td>AppointmentSystem</td><td>availabilityResult (نتیجه بررسی) ← خط‌چین</td></tr>
+                    <tr><td>۴</td><td>AppointmentSystem</td><td>:Patient</td><td>confirmAppointment() (تأیید نوبت)</td></tr>
+                    <tr><td>۵</td><td>AppointmentSystem</td><td>Database</td><td>saveAppointment() (ذخیره نوبت)</td></tr>
+                </tbody>
+            </table>
+            <div class="img-container">
+                <img src="images/Hospital_Sequence.png" alt="نمودار Sequence ثبت نوبت آنلاین" onerror="this.src='images/Hospital_Sequence.jpg';">
+                <div class="caption">نمودار توالی – پیام‌های همزمان و بازگشتی با خط چین</div>
+            </div>
+            <div class="step-box step-box-fa"><i class="fas fa-arrow-left"></i> برای پیام بازگشتی: Format → Line Style → Dashed و ترتیب عمودی را تنظیم کنید.</div>
+        </div>
+    </div>
+
+    <!-- 5. نمودار Class (کلاس‌های بیمارستان) -->
+    <div class="card" id="class">
+        <div class="card-header">
+            <i class="fas fa-code-branch"></i>
+            <h2>۵. نمودار Class</h2>
+            <span class="sub">ساختار ایستا – کلاس‌ها و روابط</span>
+        </div>
+        <div class="card-body">
+            <p><strong>کلاس‌های اصلی:</strong> Patient, Doctor, Appointment, Prescription, Medication</p>
+            <div class="grid-2col">
+                <div>
+                    <h4>🧬 ویژگی‌ها (Attributes)</h4>
+                    <ul>
+                        <li><strong>Patient:</strong> id, name, phone</li>
+                        <li><strong>Doctor:</strong> id, name, specialty</li>
+                        <li><strong>Appointment:</strong> id, date, time, status</li>
+                        <li><strong>Prescription:</strong> id, date</li>
+                        <li><strong>Medication:</strong> id, name, dosage</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>⚙️ عملیات (Operations)</h4>
+                    <ul>
+                        <li>Patient: register(), bookAppointment()</li>
+                        <li>Doctor: examinePatient(), prescribe()</li>
+                        <li>Appointment: confirm(), cancel()</li>
+                        <li>Prescription: addMedicine()</li>
+                    </ul>
+                </div>
+            </div>
+            <p><strong>روابط:</strong> Association (1 → 0..*) بین Patient↔Appointment , Doctor↔Appointment , Doctor↔Prescription &nbsp;|&nbsp; <strong>Composition</strong> بین Prescription (1) و Medication (1..*)</p>
+            <div class="img-container">
+                <img src="images/Hospital_Class.png" alt="نمودار کلاس های بیمارستان" onerror="this.src='images/Hospital_Class.jpg';">
+                <div class="caption">نمودار Class – شامل جزئیات Attributes/Operations و Multiplicity</div>
+            </div>
+            <div class="step-box">💡 در Rational Rose: برای Composition از خط Association → نقش Prescription: Aggregation = Composite و Multiplicity یک به چند</div>
+        </div>
+    </div>
+
+    <!-- 6. نمودار State (وضعیت های نوبت) -->
+    <div class="card" id="state">
+        <div class="card-header">
+            <i class="fas fa-chart-simple"></i>
+            <h2>۶. نمودار State</h2>
+            <span class="sub">وضعیت‌های نوبت و رویدادها</span>
+        </div>
+        <div class="card-body">
+            <p><strong>وضعیت‌ها (States):</strong> Reserved (رزرو شده) → Confirmed (تأیید شده) → InProgress (در حال ویزیت) → Completed (انجام شده) و همچنین Cancelled (لغو شده).</p>
+            <table>
+                <tr><th>گذار (Transition)</th><th>رویداد (Event)</th><th>توضیح</th></tr>
+                <tr><td>Reserved → Confirmed</td><td>confirm()</td><td>تأیید نوبت توسط سیستم</td></tr>
+                <tr><td>Confirmed → InProgress</td><td>startVisit()</td><td>شروع ویزیت</td></tr>
+                <tr><td>InProgress → Completed</td><td>finishVisit()</td><td>اتمام ویزیت</td></tr>
+                <tr><td>Reserved → Cancelled</td><td>cancel()</td><td>لغو توسط بیمار</td></tr>
+                <tr><td>Confirmed → Cancelled</td><td>cancelByReception()</td><td>لغو توسط پذیرش</td></tr>
+            </table>
+            <div class="img-container">
+                <img src="images/Hospital_State.png" alt="نمودار State وضعیت های نوبت" onerror="this.src='images/Hospital_State.jpg';">
+                <div class="caption">نمودار Statechart – Appointment_States: وضعیت‌ها و گذارهای نوبت</div>
+            </div>
+            <div class="step-box">✨ رویدادها را در کادر Event گذار (Transition) وارد کنید: confirm() , startVisit() , finishVisit() , cancel() ...</div>
+        </div>
+    </div>
+
+    <!-- بخش ذخیره سازی و خروجی (تکمیل گام 7) -->
+    <div class="card">
+        <div class="card-header">
+            <i class="fas fa-download"></i>
+            <h2>۷. ذخیره‌سازی و خروجی نهایی</h2>
+            <span class="sub">Export Diagram & گزارش</span>
+        </div>
+        <div class="card-body">
+            <div class="grid-2col">
+                <div>
+                    <i class="fas fa-file-export fa-2x" style="color:#2c7da0"></i>
+                    <h4>خروجی تصویری از هر نمودار</h4>
+                    <ul>
+                        <li>باز کردن نمودار در Rational Rose → <code>File → Export Diagram → PNG/JPEG</code></li>
+                        <li>نام‌گذاری استاندارد: Hospital_UseCase.png, Hospital_Activity.png, Hospital_Sequence.png, Hospital_Class.png, Hospital_State.png</li>
+                        <li>همچنین کپی‌دیاگرام (Copy Diagram) در Word/Paint قابل استفاده است.</li>
+                    </ul>
+                </div>
+                <div>
+                    <i class="fas fa-save fa-2x" style="color:#2c7da0"></i>
+                    <h4>ذخیره مدل اصلی</h4>
+                    <p>پروژه نهایی: <strong>Hospital_Management.mdl</strong><br>
+                    شامل تمامی View‌ها: Use Case View، Logical View با دیاگرام‌های کلاس و Statechart<br>
+                    <span class="badge-blue">هر پنج نمودار در یک فایل یکپارچه</span></p>
+                    <p><i class="fas fa-check-circle"></i> مطابق دستورالعمل، پروژه برای ارائه به استاد سرکار خانم عاطفه خسروی آماده است.</p>
+                </div>
+            </div>
+            <hr>
+            <div style="background:#eef3fc; border-radius: 1rem; padding: 1rem; text-align:center;">
+                <i class="fas fa-image"></i> <strong>نمونه تصاویر خروجی پروژه (دو فرمت JPG/PNG)</strong> — تمام تصاویر فوق برگرفته از مراحل اجرا در Rational Rose 8.5 می‌باشند.
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px;">
+                <div style="text-align:center;"><img src="images/Hospital_UseCase.png" style="width:100px; height:auto; border-radius: 12px;" onerror="this.src='images/Hospital_UseCase.jpg';"><br><span class="lang-en">UseCase</span></div>
+                <div style="text-align:center;"><img src="images/Hospital_Activity.png" style="width:100px; height:auto; border-radius: 12px;" onerror="this.src='images/Hospital_Activity.jpg';"><br><span class="lang-en">Activity</span></div>
+                <div style="text-align:center;"><img src="images/Hospital_Sequence.png" style="width:100px; height:auto; border-radius: 12px;" onerror="this.src='images/Hospital_Sequence.jpg';"><br><span class="lang-en">Sequence</span></div>
+                <div style="text-align:center;"><img src="images/Hospital_Class.png" style="width:100px; height:auto; border-radius: 12px;" onerror="this.src='images/Hospital_Class.jpg';"><br><span class="lang-en">Class</span></div>
+                <div style="text-align:center;"><img src="images/Hospital_State.png" style="width:100px; height:auto; border-radius: 12px;" onerror="this.src='images/Hospital_State.jpg';"><br><span class="lang-en">State</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div style="background: linear-gradient(120deg,#eef2ff, #ffffff); border-radius: 1.8rem; padding: 1rem 2rem; margin-top: 1rem;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;">
+            <div><i class="fas fa-microphone-alt"></i> <strong>نام‌گذاری دو زبانه (فارسی – انگلیسی)</strong> مطابق استاندارد پروژه در تمام المان‌ها (Actorها، Use Caseها، کلاس‌ها، متدها) رعایت شده است.</div>
+            <div><i class="fas fa-cogs"></i> Rational Rose 8.5 · گام‌های تکراری در جعبه‌های مجزا</div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-flask"></i> پروژه آزمایشگاه مهندسی نرم‌افزار – سیستم مدیریت بیمارستان &nbsp;|&nbsp; دانشگاه آزاد اسلامی واحد خرم‌آباد &nbsp;|&nbsp; بهار ۱۴۰۵<br>
+        دانشجویان: مسیب و امیرحسین سبحانی | استاد راهنما: سرکار خانم عاطفه خسروی
+    </footer>
+</div>
+
+<script>
+    document.querySelectorAll('.img-container img').forEach(img => {
+        img.addEventListener('click', () => {
+            window.open(img.src, '_blank');
+        });
+        img.style.cursor = 'zoom-in';
+    });
+</script>
+</body>
+</html>
